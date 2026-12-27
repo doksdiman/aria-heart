@@ -38,7 +38,9 @@ body {
 }
 
 @keyframes hint {
-  50% { opacity: .45; }
+  50% {
+    opacity: .45;
+  }
 }
 
 .heart-button {
@@ -60,23 +62,18 @@ body {
 }
 
 @keyframes beat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.025); }
-}
-
-.heart.cracked {
-  filter: drop-shadow(0 0 16px #ff001f);
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025);
+  }
 }
 
 .heart.broken {
-  animation: shake .25s infinite;
+  animation: none;
+  transform: scale(1);
   filter: drop-shadow(0 0 5px #ff001f);
-}
-
-@keyframes shake {
-  0% { transform: translateX(-2px) rotate(-1deg); }
-  50% { transform: translateX(2px) rotate(1deg); }
-  100% { transform: translateX(-2px) rotate(-1deg); }
 }
 
 .name {
@@ -121,13 +118,6 @@ body {
   opacity: .8;
 }
 
-.status {
-  margin-top: 20px;
-  color: #ff9aa8;
-  font-size: 15px;
-  min-height: 22px;
-}
-
 .reset {
   display: none;
   margin: 18px auto 0;
@@ -148,7 +138,7 @@ body {
 
   <div class="hint" id="hint">НАЖИМАЙ ❤️</div>
 
-  <button class="heart-button" id="heartButton" aria-label="Нажать на сердце">
+  <button class="heart-button" id="heartButton">
     <svg class="heart" id="heart" viewBox="0 0 400 370">
 
       <defs>
@@ -162,23 +152,31 @@ body {
         fill="#e60026"
       />
 
-      <g id="names" clip-path="url(#heartClip)"
-         fill="#ffb3bd" font-size="17"
-         font-weight="bold" text-anchor="middle">
+      <g id="names"
+         clip-path="url(#heartClip)"
+         fill="#ffb3bd"
+         font-size="17"
+         font-weight="bold"
+         text-anchor="middle">
       </g>
 
-      <text x="200" y="195" text-anchor="middle"
+      <text x="200" y="195"
+            text-anchor="middle"
             class="name">АРИЯ</text>
 
-      <g class="crack" id="cracks">
+      <g>
         <path class="crack one"
           d="M200 75 L185 115 L210 145 L185 180 L205 205"/>
+
         <path class="crack two"
           d="M185 180 L150 165 L130 190 L95 180"/>
+
         <path class="crack two"
           d="M210 145 L245 130 L270 155 L310 140"/>
+
         <path class="crack three"
           d="M205 205 L230 240 L210 270 L235 300"/>
+
         <path class="crack three"
           d="M185 115 L155 95 L140 115"/>
       </g>
@@ -190,24 +188,26 @@ body {
     </svg>
   </button>
 
-  <div class="status" id="status">Нажатий: 0 / 12</div>
-
-  <button class="reset" id="reset">Начать заново</button>
+  <button class="reset" id="reset">
+    Начать заново
+  </button>
 
 </div>
 
 <script>
-const svg = document.getElementById("names");
+const names = document.getElementById("names");
 
 for (let y = 20; y <= 340; y += 23) {
   for (let x = 15; x <= 385; x += 72) {
     const t = document.createElementNS(
-      "http://www.w3.org/2000/svg", "text"
+      "http://www.w3.org/2000/svg",
+      "text"
     );
+
     t.setAttribute("x", x);
     t.setAttribute("y", y);
     t.textContent = "Ария";
-    svg.appendChild(t);
+    names.appendChild(t);
   }
 }
 
@@ -215,7 +215,6 @@ let clicks = 0;
 const maxClicks = 12;
 
 const heart = document.getElementById("heart");
-const status = document.getElementById("status");
 const hint = document.getElementById("hint");
 const reset = document.getElementById("reset");
 const button = document.getElementById("heartButton");
@@ -224,8 +223,6 @@ button.addEventListener("click", () => {
   if (clicks >= maxClicks) return;
 
   clicks++;
-
-  status.textContent = `Нажатий: ${clicks} / ${maxClicks}`;
 
   if (clicks >= 3) {
     heart.classList.add("cracked");
@@ -237,17 +234,21 @@ button.addEventListener("click", () => {
 
   if (clicks >= maxClicks) {
     heart.classList.add("broken");
-    hint.textContent = "СЕРДЦЕ РАЗБИТО 💔";
-    status.textContent = "Ты разбил сердце...";
+    hint.textContent = "что ты наделала..";
     reset.style.display = "block";
   }
 });
 
 reset.addEventListener("click", () => {
   clicks = 0;
-  heart.classList.remove("cracked", "more-cracked", "broken");
+
+  heart.classList.remove(
+    "cracked",
+    "more-cracked",
+    "broken"
+  );
+
   hint.textContent = "НАЖИМАЙ ❤️";
-  status.textContent = "Нажатий: 0 / 12";
   reset.style.display = "none";
 });
 </script>
