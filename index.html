@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ария ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.heart {
+  width: min(92vw, 430px);
+  filter: drop-shadow(0 0 20px #ff001f);
+  animation: beat 2s infinite ease-in-out;
+}
+
+@keyframes beat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.025);
+  }
+}
+
+svg {
+  width: 100%;
+  display: block;
+}
+
+.name {
+  font-size: 38px;
+  font-weight: 900;
+  fill: white;
+  stroke: #a00012;
+  stroke-width: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart">
+<svg viewBox="0 0 400 370">
+
+<defs>
+<clipPath id="heartClip">
+<path d="
+M200 350
+C170 320 15 205 15 110
+C15 10 145 -20 200 75
+C255 -20 385 10 385 110
+C385 205 230 320 200 350Z
+"/>
+</clipPath>
+</defs>
+
+<path d="
+M200 350
+C170 320 15 205 15 110
+C15 10 145 -20 200 75
+C255 -20 385 10 385 110
+C385 205 230 320 200 350Z
+" fill="#e60026"/>
+
+<g id="names"
+clip-path="url(#heartClip)"
+fill="#ffb3bd"
+font-size="17"
+font-weight="bold"
+text-anchor="middle">
+</g>
+
+<text x="200" y="195"
+text-anchor="middle"
+class="name">АРИЯ</text>
+
+</svg>
+</div>
+
+<script>
+const svg = document.getElementById("names");
+
+for (let y = 20; y <= 340; y += 23) {
+  for (let x = 15; x <= 385; x += 72) {
+
+    const t = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "text"
+    );
+
+    t.setAttribute("x", x);
+    t.setAttribute("y", y);
+    t.textContent = "Ария";
+
+    svg.appendChild(t);
+  }
+}
+</script>
+
+</body>
+</html>
