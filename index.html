@@ -34,7 +34,7 @@ body {
   font-weight: bold;
   letter-spacing: 3px;
   margin-bottom: 22px;
-  min-height: 0;
+  min-height: 23px;
 }
 
 .heart-button {
@@ -56,12 +56,8 @@ body {
 }
 
 @keyframes beat {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.025);
-  }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
 }
 
 .heart.broken {
@@ -110,18 +106,6 @@ body {
 
 .broken .crack-light {
   opacity: .8;
-}
-
-.reset {
-  display: none;
-  margin: 18px auto 0;
-  background: #b90020;
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 25px;
-  font-size: 14px;
-  cursor: pointer;
 }
 </style>
 </head>
@@ -182,10 +166,6 @@ body {
     </svg>
   </button>
 
-  <button class="reset" id="reset">
-    Начать заново
-  </button>
-
 </div>
 
 <script>
@@ -210,7 +190,6 @@ const maxClicks = 12;
 
 const heart = document.getElementById("heart");
 const hint = document.getElementById("hint");
-const reset = document.getElementById("reset");
 const button = document.getElementById("heartButton");
 
 button.addEventListener("click", () => {
@@ -229,21 +208,8 @@ button.addEventListener("click", () => {
   if (clicks >= maxClicks) {
     heart.classList.add("broken");
     hint.textContent = "что ты наделала..";
-    reset.style.display = "block";
+    button.disabled = true;
   }
-});
-
-reset.addEventListener("click", () => {
-  clicks = 0;
-
-  heart.classList.remove(
-    "cracked",
-    "more-cracked",
-    "broken"
-  );
-
-  hint.textContent = "";
-  reset.style.display = "none";
 });
 </script>
 
