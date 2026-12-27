@@ -20,27 +20,63 @@ body {
   align-items: center;
   overflow: hidden;
   font-family: Arial, sans-serif;
+  color: white;
+}
+
+.container {
+  width: min(92vw, 430px);
+  text-align: center;
+}
+
+.hint {
+  color: #ff9aa8;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+  animation: hint 1.5s infinite;
+}
+
+@keyframes hint {
+  50% { opacity: .45; }
+}
+
+.heart-button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .heart {
-  width: min(92vw, 430px);
+  width: 100%;
+  display: block;
+  overflow: visible;
   filter: drop-shadow(0 0 20px #ff001f);
   animation: beat 2s infinite ease-in-out;
+  transition: filter .3s;
 }
 
 @keyframes beat {
-  0%, 100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.025);
-  }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
 }
 
-svg {
-  width: 100%;
-  display: block;
+.heart.cracked {
+  filter: drop-shadow(0 0 16px #ff001f);
+}
+
+.heart.broken {
+  animation: shake .25s infinite;
+  filter: drop-shadow(0 0 5px #ff001f);
+}
+
+@keyframes shake {
+  0% { transform: translateX(-2px) rotate(-1deg); }
+  50% { transform: translateX(2px) rotate(1deg); }
+  100% { transform: translateX(-2px) rotate(-1deg); }
 }
 
 .name {
@@ -50,47 +86,114 @@ svg {
   stroke: #a00012;
   stroke-width: 1px;
 }
+
+.crack {
+  fill: none;
+  stroke: #39000a;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.cracked .crack.one {
+  opacity: 1;
+}
+
+.more-cracked .crack.one,
+.more-cracked .crack.two {
+  opacity: 1;
+}
+
+.broken .crack {
+  opacity: 1;
+}
+
+.crack-light {
+  fill: none;
+  stroke: #ffb3bd;
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.broken .crack-light {
+  opacity: .8;
+}
+
+.status {
+  margin-top: 20px;
+  color: #ff9aa8;
+  font-size: 15px;
+  min-height: 22px;
+}
+
+.reset {
+  display: none;
+  margin: 18px auto 0;
+  background: #b90020;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 14px;
+  cursor: pointer;
+}
 </style>
 </head>
 
 <body>
 
-<div class="heart">
-<svg viewBox="0 0 400 370">
+<div class="container">
 
-<defs>
-<clipPath id="heartClip">
-<path d="
-M200 350
-C170 320 15 205 15 110
-C15 10 145 -20 200 75
-C255 -20 385 10 385 110
-C385 205 230 320 200 350Z
-"/>
-</clipPath>
-</defs>
+  <div class="hint" id="hint">НАЖИМАЙ ❤️</div>
 
-<path d="
-M200 350
-C170 320 15 205 15 110
-C15 10 145 -20 200 75
-C255 -20 385 10 385 110
-C385 205 230 320 200 350Z
-" fill="#e60026"/>
+  <button class="heart-button" id="heartButton" aria-label="Нажать на сердце">
+    <svg class="heart" id="heart" viewBox="0 0 400 370">
 
-<g id="names"
-clip-path="url(#heartClip)"
-fill="#ffb3bd"
-font-size="17"
-font-weight="bold"
-text-anchor="middle">
-</g>
+      <defs>
+        <clipPath id="heartClip">
+          <path d="M200 350 C170 320 15 205 15 110 C15 10 145 -20 200 75 C255 -20 385 10 385 110 C385 205 230 320 200 350Z"/>
+        </clipPath>
+      </defs>
 
-<text x="200" y="195"
-text-anchor="middle"
-class="name">АРИЯ</text>
+      <path
+        d="M200 350 C170 320 15 205 15 110 C15 10 145 -20 200 75 C255 -20 385 10 385 110 C385 205 230 320 200 350Z"
+        fill="#e60026"
+      />
 
-</svg>
+      <g id="names" clip-path="url(#heartClip)"
+         fill="#ffb3bd" font-size="17"
+         font-weight="bold" text-anchor="middle">
+      </g>
+
+      <text x="200" y="195" text-anchor="middle"
+            class="name">АРИЯ</text>
+
+      <g class="crack" id="cracks">
+        <path class="crack one"
+          d="M200 75 L185 115 L210 145 L185 180 L205 205"/>
+        <path class="crack two"
+          d="M185 180 L150 165 L130 190 L95 180"/>
+        <path class="crack two"
+          d="M210 145 L245 130 L270 155 L310 140"/>
+        <path class="crack three"
+          d="M205 205 L230 240 L210 270 L235 300"/>
+        <path class="crack three"
+          d="M185 115 L155 95 L140 115"/>
+      </g>
+
+      <g class="crack-light">
+        <path d="M200 75 L185 115 L210 145 L185 180 L205 205"/>
+      </g>
+
+    </svg>
+  </button>
+
+  <div class="status" id="status">Нажатий: 0 / 12</div>
+
+  <button class="reset" id="reset">Начать заново</button>
+
 </div>
 
 <script>
@@ -98,19 +201,55 @@ const svg = document.getElementById("names");
 
 for (let y = 20; y <= 340; y += 23) {
   for (let x = 15; x <= 385; x += 72) {
-
     const t = document.createElementNS(
-      "http://www.w3.org/2000/svg",
-      "text"
+      "http://www.w3.org/2000/svg", "text"
     );
-
     t.setAttribute("x", x);
     t.setAttribute("y", y);
     t.textContent = "Ария";
-
     svg.appendChild(t);
   }
 }
+
+let clicks = 0;
+const maxClicks = 12;
+
+const heart = document.getElementById("heart");
+const status = document.getElementById("status");
+const hint = document.getElementById("hint");
+const reset = document.getElementById("reset");
+const button = document.getElementById("heartButton");
+
+button.addEventListener("click", () => {
+  if (clicks >= maxClicks) return;
+
+  clicks++;
+
+  status.textContent = `Нажатий: ${clicks} / ${maxClicks}`;
+
+  if (clicks >= 3) {
+    heart.classList.add("cracked");
+  }
+
+  if (clicks >= 7) {
+    heart.classList.add("more-cracked");
+  }
+
+  if (clicks >= maxClicks) {
+    heart.classList.add("broken");
+    hint.textContent = "СЕРДЦЕ РАЗБИТО 💔";
+    status.textContent = "Ты разбил сердце...";
+    reset.style.display = "block";
+  }
+});
+
+reset.addEventListener("click", () => {
+  clicks = 0;
+  heart.classList.remove("cracked", "more-cracked", "broken");
+  hint.textContent = "НАЖИМАЙ ❤️";
+  status.textContent = "Нажатий: 0 / 12";
+  reset.style.display = "none";
+});
 </script>
 
 </body>
