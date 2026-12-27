@@ -34,13 +34,7 @@ body {
   font-weight: bold;
   letter-spacing: 3px;
   margin-bottom: 22px;
-  animation: hint 1.5s infinite;
-}
-
-@keyframes hint {
-  50% {
-    opacity: .45;
-  }
+  min-height: 0;
 }
 
 .heart-button {
@@ -136,7 +130,7 @@ body {
 
 <div class="container">
 
-  <div class="hint" id="hint">НАЖИМАЙ ❤️</div>
+  <div class="hint" id="hint"></div>
 
   <button class="heart-button" id="heartButton">
     <svg class="heart" id="heart" viewBox="0 0 400 370">
@@ -248,7 +242,7 @@ reset.addEventListener("click", () => {
     "broken"
   );
 
-  hint.textContent = "НАЖИМАЙ ❤️";
+  hint.textContent = "";
   reset.style.display = "none";
 });
 </script>
